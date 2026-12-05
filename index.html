@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Culinary Lexicon | VG1 English</title><style>
+:root{color-scheme:light;--bg:#f6f5ef;--fg:#172c29;--panel:#fff;--accent:#17634f;--line:#d2ddd5;--soft:#e4efe7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,sans-serif}body.dark{color-scheme:dark;--bg:#142320;--fg:#f2f5eb;--panel:#203631;--accent:#a5dfb6;--line:#49645c;--soft:#29453c}header,main,footer{max-width:1280px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 14px}button:hover,button[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d18b28;outline-offset:3px}.hero{background:#183e34;color:#fff;border-radius:24px;padding:clamp(25px,5vw,60px);position:relative;overflow:hidden}.hero h1{font-size:clamp(2.4rem,6vw,5rem);line-height:1.05;margin:12px 0}.hero p{max-width:720px}.eyebrow{letter-spacing:.14em;font-size:.8rem;font-weight:800;text-transform:uppercase}.stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:24px}.stats strong{font-size:1.8rem;display:block}.layout{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:28px}aside{align-self:start}nav{display:grid;gap:6px}nav button{text-align:left}nav button span{float:right;opacity:.8}.panel,.term{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.term h3{margin:0;color:var(--accent);font-size:1.3rem}.term p{margin:9px 0}.example{border-left:3px solid var(--accent);padding-left:12px;font-size:.95rem}.muted{font-size:.85rem;opacity:.85}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}input[type=search]{flex:1;min-width:180px}.tag{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.primary{background:#17634f;color:white;border-color:#17634f}.primary:hover{background:#104b3c;color:white}.choices{display:grid;gap:8px;margin:15px 0}.choices button{text-align:left}.good{color:var(--accent);font-weight:bold}.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}footer{border-top:1px solid var(--line);margin-top:30px;text-align:center}h2{line-height:1.2}textarea{width:100%;min-height:100px}@media(max-width:760px){.layout{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}header,main,footer{padding:14px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}.bilingual{border-collapse:collapse;width:100%;text-align:left}.bilingual th,.bilingual td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}.bilingual thead{background:var(--soft)}.bilingual tbody th{color:var(--accent)}.bilingual tr:last-child>*{border-bottom:0}</style><body><header><strong>CL / CULINARY LEXICON</strong><div><button id="smaller" aria-label="Decrease text size">A−</button> <button id="larger" aria-label="Increase text size">A+</button> <button id="theme">Light / dark</button></div></header><main><section class="hero"><div class="eyebrow">VG1 English · Restaurant and Food Processing</div><h1>Speak the language<br>of the profession</h1><p>Build the English vocabulary you need in kitchens, bakeries, restaurants and food production workplaces. Listen, understand, speak and write with confidence.</p><div class="stats"><div><strong id="total"></strong>Professional terms</div><div><strong id="topics"></strong>Workplace topics</div><div><strong>4</strong>Language skills</div></div></section><section class="panel" style="margin-top:20px"><h2>Learning objective</h2><p>Listen to, understand and use professional terminology orally and in writing in work situations.</p><p class="muted">Explore a topic, listen to the words and examples, practise using them aloud, and test your understanding. Use the writing lab to apply your vocabulary in realistic workplace situations.</p></section><div class="toolbar" role="group" aria-label="Learning modes"><button class="primary" id="browse">Explore glossary</button><button id="bilingual">English–Norwegian glossary</button><button id="quiz">Vocabulary challenge</button><button id="listen">Listening challenge</button><button id="work">Speaking & writing lab</button></div><div class="layout"><aside><h2>Topics</h2><nav id="nav"></nav><div class="panel" style="margin-top:16px"><strong>My learning</strong><p id="progress"></p><div class="bar"><i id="progressbar"></i></div><p class="muted">Mark terms as learned. Progress lasts until you close or reload the page.</p></div></aside><section id="content" aria-label="Learning area"></section></div></main><footer>Nannestad High School · Barbara Anna Zielonka · Culinary Lexicon<br><small>No account, analytics or student responses collected by this website. Speech uses your browser's available voices.</small></footer><script>
+const raw={
+'Kitchen equipment':`Chef’s knife|A large knife used for chopping and slicing|Use a chef’s knife to chop the onions.
+Chopping board|A flat surface for cutting food|Use a clean chopping board for the vegetables.
+Whisk|A tool for beating or mixing ingredients|Use a whisk to mix the eggs.
+Colander|A bowl with holes for draining food|Drain the pasta in a colander.
+Ladle|A deep spoon for serving liquids|Serve the soup with a ladle.
+Tongs|A tool for gripping and lifting food|Turn the meat with tongs.
+Spatula|A flat tool for turning or scraping food|Turn the pancake with a spatula.
+Sieve|A fine mesh tool for separating particles|Pass the flour through a sieve.
+Measuring jug|A container marked with liquid volumes|Pour the milk into the measuring jug.
+Food processor|A machine that chops or mixes food|Use the food processor to blend the herbs.
+Probe thermometer|A tool for measuring internal food temperature|Check the temperature with a probe thermometer.
+Mandoline|A slicer for making thin, even slices|Use the mandoline with its hand guard.
+Rolling pin|A cylindrical tool for flattening dough|Roll out the dough with a rolling pin.
+Kitchen scales|A device for weighing ingredients|Weigh the flour on the kitchen scales.
+Peeler|A tool for removing the skin of vegetables and fruit|Use a peeler for the carrots.`,
+'Cooking methods':`Boil|Cook in bubbling liquid|Boil the potatoes until tender.
+Simmer|Cook gently in liquid just below boiling|Simmer the sauce gently.
+Steam|Cook using steam|Steam the broccoli.
+Roast|Cook using dry heat in an oven|Roast the vegetables.
+Grill|Cook using strong direct heat|Grill the chicken until safely cooked.
+Sauté|Cook quickly in a little fat|Sauté the mushrooms in oil.
+Braise|Cook slowly with a small amount of liquid, usually covered|Braise the beef until tender.
+Poach|Cook gently in liquid below simmering temperature|Poach the eggs carefully.
+Blanch|Cook briefly in boiling water, often followed by cooling|Blanch the beans and cool them quickly.
+Deep-fry|Cook by immersing food in hot oil|Deep-fry the chips in suitable oil.
+Bake|Cook with dry heat in an oven|Bake the bread until ready.
+Reduce|Evaporate liquid to concentrate flavour|Reduce the stock to strengthen its flavour.
+Pan-fry|Cook in a frying pan with a little fat|Pan-fry the fish until safely cooked.
+Stew|Cook slowly in liquid|Stew the vegetables until tender.
+Caramelise|Heat sugars until they develop a brown colour and new flavours|Caramelise the sugar for the dessert.`,
+'Preparation techniques':`Dice|Cut into small cubes|Dice the carrots evenly.
+Slice|Cut into thin, flat pieces|Slice the cucumber.
+Chop|Cut into pieces|Chop the parsley.
+Mince|Cut into very small pieces|Mince the garlic.
+Peel|Remove the outer skin|Peel the potatoes.
+Grate|Rub food against a grater to make small pieces|Grate the cheese.
+Julienne|Cut into thin matchstick shapes|Julienne the carrots.
+Marinate|Leave food in a seasoned mixture to add flavour|Marinate the tofu in the refrigerator.
+Fillet|Remove bones to produce a boneless piece|Fillet the fish carefully.
+Trim|Remove unwanted parts|Trim excess fat from the meat.
+Fold|Mix gently to preserve air or texture|Fold the whipped egg whites into the mixture.
+Season|Add ingredients to improve flavour|Season the soup to taste.
+Crush|Press or break food into smaller pieces|Crush the garlic before adding it.
+Whip|Beat a mixture to incorporate air|Whip the cream until thick.
+Purée|Process food into a smooth mixture|Purée the cooked peas.`,
+'Ingredients and flavour':`Stock|A flavourful liquid made by cooking ingredients in water|Add vegetable stock to the soup.
+Broth|A savoury cooking liquid often served as food|Serve the noodles in a warm broth.
+Herb|A plant leaf used to add flavour|Fresh basil is a popular herb.
+Spice|An aromatic plant part used for flavour|Add a little cumin for spice.
+Umami|A savoury taste|Mushrooms give the dish umami.
+Acidity|The sour quality of food|Add lemon juice to increase acidity.
+Starch|A carbohydrate that can thicken liquids|Use starch to thicken the sauce.
+Legume|A plant food such as beans, peas or lentils|Lentils are a useful legume.
+Dairy|Milk and products made from milk|Check whether the dessert contains dairy.
+Gluten|Proteins found in wheat and certain other grains|This wheat bread contains gluten.
+Garnish|An edible decoration or finishing ingredient|Add a parsley garnish.
+Emulsion|A mixture of liquids that do not normally combine|Mayonnaise is an emulsion.
+Sweetener|An ingredient used to make food taste sweet|Check which sweetener is in the recipe.
+Thickener|An ingredient that increases the thickness of a mixture|Use a suitable thickener for the sauce.
+Leavening agent|An ingredient that helps dough or batter rise|Baking powder is a leavening agent.`,
+'Bakery and pastry':`Dough|A thick mixture of flour and liquid|Knead the dough until smooth.
+Batter|A pourable mixture used in baking or frying|Pour the batter into the tin.
+Yeast|A microorganism used to make dough rise|Add yeast to the bread mixture.
+Knead|Work dough by pressing and stretching|Knead the dough on a clean surface.
+Proof|Allow yeast dough to rise before baking|Proof the shaped rolls.
+Crumb|The inside texture of bread or cake|The bread has an open crumb.
+Crust|The outer layer of baked bread or pastry|The loaf has a crisp crust.
+Glaze|A coating that adds shine or flavour|Brush the buns with glaze.
+Pastry|Dough used for pies and other baked goods|Roll out the pastry.
+Cream|Beat fat and sugar together until light|Cream the butter and sugar.
+Pipe|Squeeze a mixture through a piping bag|Pipe the cream onto the cake.
+Blind bake|Bake a pastry shell before adding filling|Blind bake the tart shell.
+Sourdough|Dough made using a culture of yeast and bacteria|Prepare the sourdough for tomorrow.
+Lamination|Creating layers of dough and fat by rolling and folding|Lamination creates layers in croissants.
+Baking parchment|Heat-resistant paper used to line baking trays|Line the tray with baking parchment.`,
+'Food safety and hygiene':`Cross-contamination|Transfer of harmful microorganisms or allergens between foods or surfaces|Prevent cross-contamination by separating raw and ready-to-eat food.
+Allergen|A substance that can cause an allergic reaction|Check the ingredient list for allergens.
+Foodborne illness|Illness caused by contaminated food|Safe handling reduces the risk of foodborne illness.
+Personal hygiene|Clean habits that protect health|Good personal hygiene includes washing hands.
+Sanitise|Reduce microorganisms on a surface to a safe level|Clean and sanitise the work surface according to instructions.
+Cold chain|Keeping chilled or frozen food at controlled temperatures|Maintain the cold chain during delivery.
+Shelf life|The period a product remains suitable under specified storage conditions|Check the product’s shelf life.
+Use-by date|A safety-related date on certain perishable foods|Do not use food after its use-by date.
+Best-before date|A date mainly related to food quality|Check storage conditions and the best-before date.
+Traceability|Ability to track food through the supply chain|Record the batch number for traceability.
+HACCP|A system for identifying and controlling food safety hazards|Follow the workplace HACCP procedures.
+Ready-to-eat|Food intended to be eaten without further safety-related cooking|Keep ready-to-eat food separate from raw meat.
+Contamination|The presence of unwanted or harmful substances in food|Protect the ingredients from contamination.
+Handwashing|Cleaning the hands with soap and water|Follow the handwashing procedure before preparing food.
+Temperature monitoring|Regularly checking and recording temperatures|Record the refrigerator reading during temperature monitoring.`,
+'Workplace health and safety':`Hazard|Something that can cause harm|A wet floor is a slip hazard.
+Risk|The likelihood and seriousness of harm|Assess the risk before using the machine.
+PPE|Personal protective equipment|Wear the required PPE.
+Non-slip footwear|Shoes designed to reduce slipping|Wear non-slip footwear in the kitchen.
+First aid|Immediate help given to an injured person|Report the injury and seek first aid.
+Incident report|A record of an accident or unsafe event|Complete an incident report.
+Fire blanket|Equipment used to smother certain small fires|Learn where the fire blanket is stored.
+Emergency exit|A route used to leave a building safely|Keep the emergency exit clear.
+Protective guard|A barrier that helps prevent contact with dangerous machine parts|Check that the protective guard is fitted.
+Manual handling|Lifting, carrying or moving items by hand|Follow safe manual handling procedures.
+Near miss|An event that could have caused harm but did not|Report the near miss.
+Safety procedure|An agreed method for working safely|Follow the safety procedure.
+Fire extinguisher|A device used to extinguish suitable types of fire|Locate the fire extinguisher during safety training.
+Burn|An injury caused by heat or another damaging agent|Report the burn and seek appropriate first aid.
+Safety data sheet|A document describing chemical hazards and safe handling|Read the safety data sheet for the cleaning product.`,
+'Restaurant service':`Reservation|An arrangement to book a table|We have a reservation for four guests.
+Starter|A small dish served before the main course|Would you like a starter?
+Main course|The principal dish in a meal|The main course is grilled salmon.
+Side dish|Food served alongside the main dish|Would you like a side dish?
+Set menu|A menu with a fixed selection of courses|We offer a three-course set menu.
+À la carte|A menu with individually priced dishes|Guests can order à la carte.
+Dietary requirement|A food-related need or restriction|Please tell us about any dietary requirements.
+Bill|A statement of the amount owed|May I bring you the bill?
+Complaint|An expression of dissatisfaction|Listen carefully to the guest’s complaint.
+Table setting|The arrangement of tableware for a meal|Check the table setting before service.
+Cutlery|Knives, forks and spoons|Replace the used cutlery.
+Hospitality|Welcoming and caring for guests|Good hospitality makes guests feel welcome.
+Dessert|A sweet course usually served at the end of a meal|Offer the guests the dessert menu.
+Beverage|A drink served to a guest|Ask which beverage the guest would prefer.
+Serving tray|A flat object used to carry food or drinks|Place the glasses on the serving tray.`,
+'Food processing and production':`Pasteurisation|Controlled heat treatment that reduces harmful microorganisms|Pasteurisation helps make milk safer.
+Fermentation|A process in which microorganisms transform food components|Fermentation produces yoghurt.
+Homogenisation|A process that makes a mixture more uniform|Homogenisation helps prevent cream separation in milk.
+Batch|A quantity produced together|Record the batch number.
+Production line|A sequence of production operations|Inspect the product on the production line.
+Quality control|Checking products against requirements|Quality control includes checking packaging.
+Packaging|Materials used to contain and protect a product|Inspect the packaging for damage.
+Seal|A closure that protects the contents|Check the seal on each package.
+Freezing|Preservation by lowering temperature below the freezing point|Freezing slows microbial growth.
+Dehydration|Removal of water from food|Dehydration helps preserve fruit.
+Yield|The amount of usable product obtained|Calculate the yield after trimming.
+Specification|A document describing required product characteristics|Check the product against its specification.
+Bottling|Filling and closing bottles with a product|Inspect the bottles before bottling.
+Labelling|Adding product information to packaging|Check the ingredient information during labelling.
+Sterilisation|A process intended to eliminate viable microorganisms|Follow the validated sterilisation procedure.`,
+'Nutrition and dietary needs':`Protein|A nutrient needed for growth and repair|Beans provide protein.
+Carbohydrate|A nutrient that supplies energy|Rice contains carbohydrate.
+Dietary fibre|Plant carbohydrates that are not fully digested|Whole grains provide dietary fibre.
+Saturated fat|A type of fat found in various foods|Butter contains saturated fat.
+Unsaturated fat|A type of fat found in many oils, nuts and fish|Rapeseed oil contains unsaturated fat.
+Vitamin|An organic nutrient needed in small amounts|Fruit provides several vitamins.
+Mineral|An inorganic nutrient needed by the body|Calcium is a mineral.
+Portion|An amount of food served to one person|Serve one portion of soup.
+Vegan|Containing no animal-derived food ingredients|Offer a vegan main course.
+Vegetarian|Excluding meat and fish|The vegetarian dish contains beans.
+Intolerance|Difficulty tolerating a food component|A lactose intolerance can cause digestive symptoms.
+Balanced diet|A varied eating pattern that meets nutritional needs|A balanced diet includes a range of foods.
+Lactose|A sugar naturally present in milk|Check whether the product contains lactose.
+Gluten-free|Meeting the requirements for very low gluten content|Check the label before serving a gluten-free product.
+Energy content|The amount of energy supplied by food|Compare the energy content on the labels.`,
+'Sustainability and storage':`Food waste|Food discarded instead of eaten|Plan portions to reduce food waste.
+FIFO|First in, first out, a stock rotation method|Use FIFO where appropriate and follow date-based stock rules.
+FEFO|First expired, first out|Use FEFO for products with different expiry dates.
+Inventory|A record of goods held in stock|Update the inventory after delivery.
+Local produce|Food produced relatively near the place of use|The menu features local produce.
+Seasonal produce|Food available naturally during a particular season|Use seasonal produce in the menu.
+Compost|Decomposed organic material used to improve soil|Sort suitable food scraps for composting.
+Recycling|Processing used materials into new materials|Separate cardboard for recycling.
+Overproduction|Making more food than is needed|Accurate planning reduces overproduction.
+Offcuts|Pieces left after cutting or trimming|Use suitable vegetable offcuts for stock.
+Storage conditions|The temperature and environment required for storing a product|Follow the labelled storage conditions.
+Resource efficiency|Using materials, water and energy with minimal waste|Improve resource efficiency by planning production.
+Stock rotation|Organising stock so products are used in the appropriate order|Check dates during stock rotation.
+Reusable packaging|Packaging designed to be used more than once|Return reusable packaging to the collection area.
+Waste sorting|Separating waste into different categories|Follow the workplace rules for waste sorting.`,
+'Professional communication':`Mise en place|Preparation and organisation before cooking or service|Complete your mise en place before service.
+Briefing|A short meeting to share instructions|Attend the morning briefing.
+Shift|A scheduled period of work|My shift starts at eight.
+Handover|Transfer of information or responsibility to another worker|Mention unfinished tasks during the handover.
+Order ticket|A record of dishes ordered by guests|Read the order ticket carefully.
+Head chef|The person responsible for leading a kitchen|Ask the head chef for clarification.
+Sous chef|A chef who assists the head chef|The sous chef organises the team.
+Apprentice|A person learning a trade through training and work|The apprentice prepares vegetables.
+Clarify|Ask for or provide more precise information|Could you clarify the instruction?
+Confirm|Check or state that information is correct|Please confirm the order.
+Restock|Replace supplies that have been used|Restock the service station.
+Prioritise|Decide which tasks are most important|Prioritise urgent orders.
+Delegate|Assign a task to another person|The head chef will delegate the preparation tasks.
+Feedback|Information about performance that can help someone improve|Ask your supervisor for feedback.
+Supervisor|A person responsible for overseeing work|Report the problem to your supervisor.`};
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const terms=Object.entries(raw).flatMap(([topic,rows])=>rows.split('\n').map(row=>{let [word,definition,example]=row.split('|');return {topic,word,definition,example}})).map((t,id)=>({...t,id}));const norwegian=["Kokkekniv", "Skjærebrett", "Visp", "Dørslag", "Øse", "Kjøkkentang", "Stekespade / slikkepott", "Sil", "Målebeger", "Kjøkkenmaskin (foodprosessor)", "Steketermometer med føler", "Mandolin", "Kjevle", "Kjøkkenvekt", "Skreller", "Koke", "Småkoke", "Dampkoke", "Ovnssteke", "Grille", "Sautere", "Brasere", "Posjere", "Blansjere", "Frityrsteke", "Bake", "Redusere / koke inn", "Steke i panne", "Grytekoke", "Karamellisere", "Skjære i terninger", "Skjære i skiver", "Hakke", "Finhakke", "Skrelle", "Rive", "Skjære i tynne strimler", "Marinere", "Filetere", "Renskjære", "Vende forsiktig inn", "Smaksette / krydre", "Knuse", "Piske", "Mose / purere", "Kraft", "Buljong", "Urt", "Krydder", "Umami", "Syrlighet", "Stivelse", "Belgfrukt", "Meieriprodukter", "Gluten", "Garnityr / spiselig pynt", "Emulsjon", "Søtstoff", "Fortykningsmiddel", "Hevemiddel", "Deig", "Røre", "Gjær", "Elte", "Heve / etterheve", "Krummen (innmaten i brødet)", "Skorpe", "Glasur", "Paideig / bakverksdeig", "Røre smør og sukker luftig", "Sprøyte med sprøytepose", "Blindsteke / forsteke paibunn", "Surdeig", "Laminering", "Bakepapir", "Krysskontaminering / kryssforurensning", "Allergen", "Matbåren sykdom", "Personlig hygiene", "Desinfisere", "Kjølekjede", "Holdbarhet", "Siste forbruksdag", "Best før", "Sporbarhet", "Fareanalyse og kritiske kontrollpunkter (HACCP)", "Spiseklar", "Forurensning / kontaminering", "Håndvask", "Temperaturovervåking", "Fare", "Risiko", "Personlig verneutstyr (PVU)", "Sklisikre sko", "Førstehjelp", "Hendelsesrapport / avviksmelding", "Brannteppe", "Nødutgang", "Verneinnretning", "Manuell håndtering", "Nestenulykke", "Sikkerhetsprosedyre", "Brannslukningsapparat", "Brannskade", "Sikkerhetsdatablad", "Bordreservasjon", "Forrett", "Hovedrett", "Tilbehør", "Fast meny", "À la carte / retter bestilt enkeltvis", "Kostbehov / kostrestriksjon", "Regning", "Klage", "Borddekking", "Bestikk", "Gjestfrihet", "Dessert", "Drikkevare", "Serveringsbrett", "Pasteurisering", "Fermentering / gjæring", "Homogenisering", "Produksjonsparti", "Produksjonslinje", "Kvalitetskontroll", "Emballasje", "Forsegling", "Frysing", "Dehydrering / tørking", "Utbytte", "Spesifikasjon", "Tapping på flasker", "Merking", "Sterilisering", "Protein", "Karbohydrat", "Kostfiber", "Mettet fett", "Umettet fett", "Vitamin", "Mineral", "Porsjon", "Vegansk", "Vegetarisk", "Intoleranse", "Balansert kosthold", "Laktose", "Glutenfri", "Energiinnhold", "Matsvinn", "Først inn, først ut", "Først utløpt, først ut (tidligste utløpsdato først)", "Lageroversikt", "Lokale råvarer", "Sesongbaserte råvarer", "Kompost", "Materialgjenvinning", "Overproduksjon", "Avskjær", "Oppbevaringsforhold", "Ressurseffektivitet", "Lagerrotasjon", "Gjenbruksemballasje", "Kildesortering", "Mise en place / klargjøring", "Orienteringsmøte", "Arbeidsskift", "Vaktoverlevering", "Bestillingslapp / bong", "Kjøkkensjef", "Soussjef / assisterende kjøkkensjef", "Lærling", "Avklare / presisere", "Bekrefte", "Etterfylle", "Prioritere", "Delegere", "Tilbakemelding", "Arbeidsleder"];let topic='All topics',mode='browse',learned=new Set(),query='',filter=false,size=100,score=0,attempts=0,current=null,locked=false;const shuffle=a=>[...a].map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const pool=()=>terms.filter(t=>topic==='All topics'||t.topic===topic);$('total').textContent=terms.length;$('topics').textContent=Object.keys(raw).length;
+function speak(s){if(!('speechSynthesis'in window)){alert('Speech is unavailable in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-GB';u.rate=.85;let v=speechSynthesis.getVoices().find(v=>v.lang==='en-GB'&&v.localService)||speechSynthesis.getVoices().find(v=>v.lang.startsWith('en')&&v.localService);if(v)u.voice=v;speechSynthesis.speak(u)}
+function progress(){$('progress').textContent=`${learned.size} of ${terms.length} terms learned`;$('progressbar').style.width=100*learned.size/terms.length+'%'}
+function nav(){ $('nav').innerHTML=['All topics',...Object.keys(raw)].map((n,i)=>`<button data-topic="${i}" aria-pressed="${topic===n}">${esc(n)} <span>${n==='All topics'?terms.length:terms.filter(t=>t.topic===n).length}</span></button>`).join('');$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{topic=['All topics',...Object.keys(raw)][+b.dataset.topic];query='';nav();render()})}
+function cards(){let a=pool().filter(t=>(!filter||!learned.has(t.id))&&[t.word,t.definition,t.example].some(x=>x.toLowerCase().includes(query.toLowerCase())));$('count').textContent=`${a.length} terms`; $('cards').innerHTML=a.map(t=>`<article class="term"><div class="tag">${esc(t.topic)}</div><h3>${esc(t.word)}</h3><p>${esc(t.definition)}</p><p class="example">${esc(t.example)}</p><div class="actions"><button data-say="${t.id}">▶ Word</button><button data-example="${t.id}">▶ Example</button><button data-learn="${t.id}" aria-pressed="${learned.has(t.id)}">${learned.has(t.id)?'✓ Learned':'Mark learned'}</button></div></article>`).join('')||'<p>No matching terms.</p>'; $('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.say!==undefined)speak(terms[+b.dataset.say].word);else if(b.dataset.example!==undefined)speak(terms[+b.dataset.example].example);else{let id=+b.dataset.learn;learned.has(id)?learned.delete(id):learned.add(id);progress();cards()}})}
+function bilingual(){ $('content').innerHTML=`<h2>English–Norwegian glossary</h2><p>Find the Norwegian (Bokmål) equivalent of each professional term. Select a topic or search in either language.</p><div class="toolbar"><input id="biSearch" type="search" placeholder="Search English or Norwegian" aria-label="Search bilingual glossary"></div><p id="biCount" aria-live="polite"></p><div id="biRows"></div>`;function draw(){let q=$('biSearch').value.toLocaleLowerCase();let a=pool().filter(t=>[t.word,norwegian[t.id],t.topic].some(v=>v.toLocaleLowerCase().includes(q)));$('biCount').textContent=a.length+' terms';$('biRows').innerHTML=Object.keys(raw).map(k=>{let group=a.filter(t=>t.topic===k);return group.length?`<h3>${esc(k)}</h3><div class="panel" style="padding:0;overflow-x:auto"><table class="bilingual"><thead><tr><th scope="col">English</th><th scope="col">Norwegian</th><th scope="col">Audio</th></tr></thead><tbody>${group.map(t=>`<tr><th scope="row">${esc(t.word)}</th><td lang="nb">${esc(norwegian[t.id])}</td><td><button data-pronounce="${t.id}" aria-label="Listen to ${esc(t.word)}">▶ Listen</button></td></tr>`).join('')}</tbody></table></div>`:''}).join('')||'<p>No matching terms.</p>';$('biRows').querySelectorAll('button').forEach(b=>b.onclick=()=>speak(terms[+b.dataset.pronounce].word))}$('biSearch').oninput=draw;draw()}
+function render(){if(mode==='bilingual'){bilingual()}else if(mode==='browse'){$('content').innerHTML=`<h2>${esc(topic)}</h2><div class="toolbar"><input id="search" type="search" placeholder="Search words, meanings or examples" aria-label="Search glossary"><label><input type="checkbox" id="unlearned"> Not yet learned</label></div><p id="count" aria-live="polite"></p><div class="terms" id="cards"></div>`;$('search').value=query;$('search').oninput=e=>{query=e.target.value;cards()};$('unlearned').checked=filter;$('unlearned').onchange=e=>{filter=e.target.checked;cards()};cards()}else if(mode==='work'){work()}else{question()}}
+function question(){locked=false;current=shuffle(pool())[0];let options=shuffle([current,...shuffle(pool().filter(t=>t.id!==current.id)).slice(0,3)]);$('content').innerHTML=`<div class="panel"><div class="tag">${esc(topic)}</div><h2>${mode==='listen'?'Listening challenge':'Vocabulary challenge'}</h2><p id="score">Score: ${score} / ${attempts}</p><p>${mode==='listen'?'Listen to the term. Choose its meaning.':'Choose the term that matches this definition.'}</p>${mode==='listen'?'<button id="play" class="primary">▶ Listen to the word</button>':`<h3>${esc(current.definition)}</h3>`}<div class="choices">${options.map(t=>`<button data-id="${t.id}">${esc(mode==='listen'?t.definition:t.word)}</button>`).join('')}</div><p id="feedback" aria-live="polite"></p><button id="next" disabled>Next question</button> <button id="reset">Reset score</button></div>`;if($('play'))$('play').onclick=()=>speak(current.word);$('content').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;attempts++;let correct=+b.dataset.id===current.id;if(correct)score++;$('score').textContent=`Score: ${score} / ${attempts}`;$('feedback').textContent=(correct?'Correct! ':'Not quite. ')+current.word+' — '+current.definition+' Example: '+current.example;$('content').querySelectorAll('[data-id]').forEach(x=>{x.disabled=true;if(+x.dataset.id===current.id)x.style.border='3px solid var(--accent)'});$('next').disabled=false});$('next').onclick=question;$('reset').onclick=()=>{score=attempts=0;question()}}
+function work(){let set=shuffle(pool()).slice(0,3);$('content').innerHTML=`<div class="panel"><div class="tag">${esc(topic)}</div><h2>Speaking & writing lab</h2><p>You are explaining a task to a new colleague. Use these three professional terms accurately.</p>${set.map(t=>`<p><strong>${esc(t.word)}</strong> — ${esc(t.definition)} <button data-a="${t.id}">▶ Listen</button></p>`).join('')}<h3>1. Speak</h3><p>Explain a realistic workplace situation aloud. Ask a partner to repeat your instructions and check your terminology.</p><h3>2. Write</h3><p>Write a short workplace message or instructions using all three terms.</p><textarea id="response" aria-label="Your workplace response" placeholder="Write your response in English..."></textarea><div class="actions"><button id="check" class="primary">Check vocabulary</button><button id="new">New terms</button><button id="copy">Copy response</button></div><p id="result" aria-live="polite"></p><p class="muted">The checker only detects the exact terms, not grammar or correct meaning. Check your work with a partner or teacher.</p></div>`;$('content').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>speak(terms[+b.dataset.a].example));$('check').onclick=()=>{let v=$('response').value.toLowerCase();let found=set.filter(t=>v.includes(t.word.toLowerCase()));$('result').textContent=`${found.length}/3 target terms found. ${set.filter(t=>!found.includes(t)).map(t=>'Try using '+t.word+'.').join(' ')}`};$('new').onclick=work;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('response').value);$('result').textContent='Response copied.'}catch(e){$('response').select();$('result').textContent='Select and copy your response manually.'}}}
+for(let m of ['browse','bilingual','quiz','listen','work'])$(m).onclick=()=>{mode=m;for(let n of ['browse','bilingual','quiz','listen','work']){$(n).classList.toggle('primary',m===n);$(n).setAttribute('aria-pressed',m===n)}render()};$('larger').onclick=()=>{size=Math.min(150,size+10);document.documentElement.style.fontSize=size+'%'};$('smaller').onclick=()=>{size=Math.max(90,size-10);document.documentElement.style.fontSize=size+'%'};$('theme').onclick=()=>document.body.classList.toggle('dark');nav();progress();render();</script></body></html>
